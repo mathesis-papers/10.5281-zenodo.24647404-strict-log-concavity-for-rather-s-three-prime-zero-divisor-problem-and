@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Strict log-concavity for Rather's three-prime zero-divisor problem and three-field products"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-29"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/rather-2026-zero-divisor-problem-one?version=3"
+license: "CC-BY-4.0"

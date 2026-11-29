@@ -1,0 +1,15 @@
+{
+  "id": "rather-2026-zero-divisor-problem-one",
+  "revision": 3,
+  "problem_ids": ["rather-2026-zero-divisor-problem-one"],
+  "topic": "Rather's Problem 1 on independence polynomials of three-prime zero-divisor graphs",
+  "title": "Strict log-concavity for Rather's three-prime zero-divisor problem and three-field products",
+  "creators": [
+    {"name": "Ma, Haobo", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Zhang, Wenlin", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We answer Problem 1 of Bilal Ahmad Rather, Combinatorial and analytic aspects of independence polynomials of zero divisor graphs, arXiv:2606.04789v1, p. 24, by proving strict interior log-concavity, and hence unimodality, for the independence polynomial of the zero-divisor graph of Z/(pqr)Z for every prime triple p<q<r, including p=2. The proof combines Rather's four-family counting formula with a uniform bound for the second differences of normalized binomial coefficients. The same conclusion holds for the zero-divisor graph of every product of three finite fields, allowing repeated field sizes, and for the associated support graphs with arbitrary positive integer class parameters. We also determine the two highest coefficients in the prime-triple case.",
+  "summary": "The support graph H(a,b,c) has strictly log-concave positive independence coefficients for all positive integers a<=b<=c, exact degree and independence number max(ab+ac+bc,c+ac+bc), and a unimodal zero-extended sequence. For primes p<q<r, a=p-1, b=q-1, c=r-1, the leading coefficient is two exactly when c=ab and otherwise one, the penultimate coefficient is N times the leading coefficient, and every zero lies in 1/v<=|z|<=N. The theorem covers every product of three finite fields, including repeated field sizes.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://raw.githubusercontent.com/the-omega-institute/trureturing/c32da3e50d3e2ab4bcb1c5e77875f4f22aad7d1a/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherProblemOne.lean"
+}

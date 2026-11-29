@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Strict log-concavity for Rather's three-prime zero-divisor problem and three-field products},
+ pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Independence polynomials; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title{Strict log-concavity for Rather's three-prime zero-divisor problem and three-field products}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{November 19, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problem 1 of Bilal Ahmad Rather, \emph{Combinatorial and analytic
+aspects of independence polynomials of zero divisor graphs},
+arXiv:2606.04789v1, p.~24, by proving strict interior log-concavity, and
+hence unimodality, for the independence polynomial of
+$\Gamma(\Z/(pqr)\Z)$ for every prime triple $p<q<r$, including $p=2$.
+The proof combines Rather's four-family counting formula with a uniform
+bound for the second differences of normalized binomial coefficients.
+The same conclusion holds for the zero-divisor graph of every product
+of three finite fields, allowing repeated field sizes, and for the
+associated support graphs with arbitrary positive integer class parameters.
+We also determine the two highest coefficients in the prime-triple case.
+\end{abstract}
+
+\section{The question and the result}
+For a finite commutative ring $R$ with identity, let $\Gamma(R)$ have the
+nonzero zero divisors as vertices, with distinct vertices adjacent when
+their product is zero. For a finite simple graph $G$, write
+$I(G,x)=\sum_{k\ge0}s_kx^k$, where $s_k$ is the number of independent
+vertex subsets of cardinality $k$, including $s_0=1$.
+A sequence is log-concave when $s_k^2\ge s_{k-1}s_{k+1}$ for $k\ge1$,
+and unimodal when it weakly increases to one index and weakly decreases
+thereafter. Zero coefficients beyond the degree are included.
+
+Problem~1 \cite[p.~24]{Rather} asks whether the independence polynomial
+of $\Gamma(\Z/(pqr)\Z)$ is unimodal and log-concave for primes $p<q<r$.
+Corollary~\ref{cor:ring} answers it as posed, with strict interior
+log-concavity. Corollary~\ref{cor:fields} extends the result to all
+products of three finite fields, and Theorem~\ref{thm:main} treats arbitrary
+positive integer support parameters.
+Rather's Theorem~4.1 \cite[pp.~18--20]{Rather} expresses the prime-triple
+polynomial as a sum of four counting contributions. A sum of log-concave sequences need not be
+log-concave, so the formula alone does not establish the assertion.
+The estimate below controls that sum after division by a binomial
+sequence of the correct degree. Log-concavity of independence polynomials
+in well-covered graph classes is also studied by Hoang, Levit, Mandrescu
+and Pham \cite[Theorem~3.3]{Hoang}; those hypotheses concern well-covered
+graphs, whose maximal independent sets all have the same size.
+
+We first define a support graph that includes the ring graphs in question.
+For positive integers $a,b,c$, take six disjoint independent vertex classes
+$V_S$, indexed by the nonempty proper subsets $S$ of $\{1,2,3\}$, with
+\[
+ |V_{\{1\}}|=a,\quad |V_{\{2\}}|=b,\quad |V_{\{3\}}|=c,
+ \qquad |V_{\{1,2\}}|=ab,\quad |V_{\{1,3\}}|=ac,\quad
+ |V_{\{2,3\}}|=bc.
+\]
+Between two different classes put all edges precisely when their indices
+are disjoint. Denote this graph by $H(a,b,c)$. Set
+\begin{align*}
+ A&=ab+ac+bc, & v&=A+a+b+c, & E&=A+3abc,\\
+ T_1&=ab+ac, &T_2&=ab+bc, &T_3&=ac+bc,\\
+ U_1&=a+T_1, &U_2&=b+T_2, &U_3&=c+T_3,
+ \qquad N=\max(A,U_3).
+\end{align*}
+Here $v$ and $E$ are respectively the numbers of vertices and edges:
+the singleton classes contribute $ab+ac+bc$ edges between themselves,
+and the three singleton/complementary-pair incidences contribute $3abc$.
+Except when $(a,b,c)=(1,1,1)$, our graphs are not well-covered: all
+pair-support vertices form a maximal independent set of size $A$, whereas
+all vertices whose supports contain 1 form one of size $U_1<A$, since
+$A-U_1=bc-a>0$.
+For $1\le a\le b\le c$ other than $(1,1,1)$, a vertex in $V_{\{2\}}$
+together with one in $V_{\{1\}}$ and two in $V_{\{1,3\}}$ (since $ac\ge2$)
+induces a claw, so Chudnovsky and Seymour's real-rootedness theorem for
+claw-free graphs \cite[Theorem~1.1]{ChudnovskySeymour} does not apply.
+
+\begin{theorem}\label{thm:main}
+Suppose $1\le a\le b\le c$ are integers.
+The independence polynomial $\sum s_kx^k$ of $H(a,b,c)$ has degree
+$N\ge3$, has $s_k>0$ for $0\le k\le N$, and satisfies
+\[
+ s_k^2>s_{k-1}s_{k+1}\qquad(1\le k<N).
+\]
+Its coefficients, extended by zero for $k>N$, are log-concave and
+unimodal. Its independence number is $N$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ring}
+For primes $p<q<r$, put $a=p-1$, $b=q-1$, $c=r-1$.
+All conclusions of Theorem~\ref{thm:main} hold for
+$\Gamma(\Z/(pqr)\Z)$, with $N\ge14$. Its independence number is
+\[
+ \max\bigl((p-1)(q-1)+(p-1)(r-1)+(q-1)(r-1),\,
+ (r-1)(p+q-1)\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The Chinese remainder isomorphism identifies the residue ring with
+$\mathbb F_p\times\mathbb F_q\times\mathbb F_r$.
+Its nonzero zero divisors have nonempty proper coordinate support.
+The class sizes are the products of the numbers of nonzero coordinate
+values; two products are zero exactly when their supports are disjoint.
+Thus the graph is $H(a,b,c)$. The prime inequalities give
+$a\ge1$, $b\ge2$, $c\ge4$ and the required ordering.
+\end{proof}
+
+\begin{corollary}\label{cor:fields}
+Let $F_1,F_2,F_3$ be any finite fields. The positive coefficient sequence
+of $I(\Gamma(F_1\times F_2\times F_3),x)$ is strictly log-concave.
+Its degree and independence number are
+$\max(ab+ac+bc,c+ac+bc)$, where $a\le b\le c$ are the three field
+cardinalities minus one. The extended coefficient sequence is unimodal.
+\end{corollary}
+\begin{proof}
+The coordinate-support argument in the preceding proof identifies the
+graph with $H(a,b,c)$, without any distinctness or cardinality restrictions
+beyond $a,b,c\ge1$. Apply Theorem~\ref{thm:main}.
+\end{proof}
+The independence-number formula for three-field products is already
+Alikhani and Mirvakili's Theorem~5 \cite[p.~7]{AlikhaniMirvakili} (2013).
+The additional conclusion here is strict log-concavity of every positive
+coefficient, not a new independence-number formula.
+
+\section{Counting and normalized curvature}
+An independent set either uses only two-element support classes, or meets
+exactly one singleton support class. In the latter case all other supports
+must contain that singleton. These four cases are disjoint. Consequently
+\begin{equation}\label{eq:poly}
+ I(H(a,b,c),x)=(1+x)^A+
+ \sum_{i=1}^3\bigl((1+x)^{U_i}-(1+x)^{T_i}\bigr),
+\end{equation}
+which is Rather's formula in support notation. Hereafter $\bin{m}{k}=0$
+for integers $k>m\ge0$.
+
+\begin{lemma}\label{lem:curvature}
+For integers $N\ge9$, $0\le m\le N$ and $3\le k<N$, define
+$g_m(j)=\bin{m}{j}/\bin{N}{j}$ for $0\le j\le N$. Then
+\begin{equation}\label{eq:curvature}
+ 0\le g_m(k-1)-2g_m(k)+g_m(k+1)
+ \le\frac1{3(k+1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The binomial recurrences give the exact identity
+\begin{equation}\label{eq:D}
+ D_m:=g_m(k-1)-2g_m(k)+g_m(k+1)
+ =\frac{\bin{m}{k-1}\bin{N-m}{2}}
+ {\bin{N}{k+1}\bin{k+1}{2}}.
+\end{equation}
+For completeness, $g_m(k)=g_m(k-1)(m-k+1)/(N-k+1)$ and
+$g_m(k+1)=g_m(k-1)(m-k+1)(m-k)/((N-k+1)(N-k))$.
+Substitution leaves the numerator $(N-m)(N-m-1)$; the same identity
+holds when $m<k-1$, because all three original numerators vanish.
+This proves nonnegativity. For $k\ge6$, Vandermonde's identity bounds
+the numerator in \eqref{eq:D} by $\bin{N}{k+1}$, so
+$D_m\le 2/(k(k+1))\le1/(3(k+1))$.
+
+For $k=3,4,5$, choose a nine-element subset uniformly from an $N$-element
+set with $m$ marked elements, and let $J$ count its marked elements.
+Then
+\begin{equation}\label{eq:restriction}
+ D_m=\sum_{j=0}^9
+ \frac{\bin{m}{j}\bin{N-m}{9-j}}{\bin{N}{9}}
+ \frac{\bin{j}{k-1}\bin{9-j}{2}}
+ {\bin{9}{k+1}\bin{k+1}{2}}.
+\end{equation}
+Indeed, counting a nine-subset with a distinguished marked $(k-1)$-subset
+and an unmarked pair gives
+\[
+ \sum_{j=0}^9\bin{m}{j}\bin{N-m}{9-j}\bin{j}{k-1}\bin{9-j}{2}
+ =\bin{m}{k-1}\bin{N-m}{2}\bin{N-k-1}{8-k}.
+\]
+Divide by $\bin{N}{9}\bin{9}{k+1}\bin{k+1}{2}$ and use
+$\bin{N}{9}\bin{9}{k+1}=\bin{N}{k+1}\bin{N-k-1}{8-k}$.
+The weights in \eqref{eq:restriction} are nonnegative and sum to one.
+The ten possible values of $j$ give the following exact maxima:
+\[
+\begin{array}{c|ccc}
+ k&3&4&5\\ \hline
+ \displaystyle\max_{0\le j\le9}
+ \frac{\bin{j}{k-1}\bin{9-j}{2}}{\bin{9}{k+1}\bin{k+1}{2}}
+ &5/63&1/21&1/28\\
+ \text{maximizing }j&4,5&5,6&6
+\end{array}
+\]
+These are at most $1/12$, $1/15$, $1/18$, respectively, proving the
+upper bound. The supporting checker evaluates the table using integers
+and rational numbers.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+The ordering gives $U_1\le U_2\le U_3$ and $T_i\le A$.
+All exponents in \eqref{eq:poly} are therefore at most $N$.
+There are independent sets of sizes $A$ (all pair-support vertices) and
+$U_3$ (all vertices whose support contains 3), so every subset of an
+$N$-element independent set is independent. Hence
+\begin{equation}\label{eq:lower}
+ s_j\ge\bin{N}{j}>0\quad(0\le j\le N),\qquad s_j=0\quad(j>N).
+\end{equation}
+This also proves that the independence number is $N\ge3$.
+For prime triples, $ab+ac+bc\ge2+4+8=14$.
+
+There are exactly three ordered parameter triples with $N<9$.
+Indeed, if $b=1$, then $a=1$ and $N=3c$; if $b\ge2$ and $c\ge3$,
+then $N\ge12$; the remaining case $b=c=2$ has $N=8$ or $12$.
+Their coefficient lists are
+\[
+\begin{array}{c|l}
+(a,b,c)&(s_0,\ldots,s_N)\\\hline
+(1,1,1)&(1,6,9,4)\\
+(1,1,2)&(1,9,25,32,21,7,1)\\
+(1,2,2)&(1,13,58,134,184,157,82,24,3).
+\end{array}
+\]
+Formula~\eqref{eq:poly} gives these lists, and each strict inequality
+follows by multiplication of adjacent entries.
+Henceforth suppose $N\ge9$.
+
+We first handle $k=1,2$. The graph counts give
+\begin{equation}\label{eq:low}
+ s_0=1,\quad s_1=v,\quad s_2=C-E,\quad
+ s_3\le\bin{v}{3},\qquad C=\bin{v}{2}.
+\end{equation}
+The following density bound is convenient:
+\begin{equation}\label{eq:density}
+ 11E\le v(v-1)=2C.
+\end{equation}
+First suppose $b\ge2$ and $c\ge4$.
+Set $\xi=a-1$, $\eta=b-2$, $\zeta=c-4$.
+Expanding both sides yields
+\begin{align*}
+ v(v-1)-11E={}&2+49(\xi^2-\xi)+6\xi+36\eta^2+59\eta
+ +16\zeta^2+65\zeta\\
+ &+14(\xi^2-\xi)\eta+12\xi(\eta^2-\eta)+8\xi\eta
+ +20\xi\zeta+45\eta\zeta\\
+ &+14\xi^2\zeta+12\eta^2\zeta+8\xi\zeta^2
+ +8\eta\zeta^2+\xi\eta\zeta
+ +(\xi\eta+\xi\zeta+\eta\zeta)^2.
+\end{align*}
+Each term is nonnegative, since $\xi,\eta,\zeta$ are nonnegative integers
+and $t^2-t\ge0$ for such an integer $t$. This proves
+\eqref{eq:density}. If $b=1$ and $c\ge5$, then $a=1$ and instead
+\[
+ v(v-1)-11E=9c^2-40c-5
+ =20+50(c-5)+9(c-5)^2>0.
+\]
+Thus \eqref{eq:density} holds in these two infinite parameter ranges.
+For them, $s_2\le C<v^2=s_1^2$.
+Also $s_2\ge(9/11)C$ and
+\[
+ s_1s_3\le v\bin{v}{3}
+ =\frac23C^2-\frac{vC}{3}<\frac23C^2
+ <\frac{81}{121}C^2\le s_2^2.
+\]
+Thus strict log-concavity holds at the first two indices in these ranges.
+The remaining cases with $N\ge9$ are precisely the eight triples in the
+following table. Formula~\eqref{eq:poly} gives the displayed positive
+differences, completing the two low-index inequalities.
+\[
+\begin{array}{c|r|r}
+(a,b,c)&s_1^2-s_0s_2&s_2^2-s_1s_3\\\hline
+(1,1,3)&94&1168\\
+(1,1,4)&141&3036\\
+(1,2,3)&182&5074\\
+(2,2,2)&207&6273\\
+(2,2,3)&328&17516\\
+(1,3,3)&295&15041\\
+(2,3,3)&510&45877\\
+(3,3,3)&774&111672
+\end{array}
+\]
+
+Now let $3\le k<N$ and put $B_j=\bin{N}{j}$ and $f_j=s_j/B_j$.
+By \eqref{eq:lower}, $f_j\ge1$ throughout $0\le j\le N$.
+Taking the normalized second difference of \eqref{eq:poly} gives
+\[
+ f_{k-1}-2f_k+f_{k+1}
+ =D_A+D_{U_1}+D_{U_2}+D_{U_3}-D_{T_1}-D_{T_2}-D_{T_3}.
+\]
+Here $D_N=0$, and either $A=N$ or $U_3=N$.
+By Lemma~\ref{lem:curvature}, the negative terms can be discarded and
+the remaining three terms are at most $1/(3(k+1))$ each. Therefore
+\begin{equation}\label{eq:fcurvature}
+ f_{k-1}+f_{k+1}\le 2f_k+\frac1{k+1}.
+\end{equation}
+Write $u=f_{k-1}$, $w=f_k$, $z=f_{k+1}$ and $t=k+1$.
+All three normalized coefficients are at least one. By
+$4uz\le(u+z)^2$ and \eqref{eq:fcurvature},
+$4t^2uz\le(2tw+1)^2$. Moreover,
+\begin{align*}
+ 4t^3w^2-k(2tw+1)^2
+ &=4t^2(w^2-w)+4t(w-1)+3k+4>0.
+\end{align*}
+Consequently $kuz<tw^2$. Finally,
+\[
+ \frac{B_{k-1}B_{k+1}}{B_k^2}
+ =\frac{k(N-k)}{(k+1)(N-k+1)}\le\frac{k}{k+1},
+\]
+so multiplying gives $s_{k-1}s_{k+1}<s_k^2$ as required.
+
+For $k=N$ the next coefficient is zero; for $k>N$ the right-hand product
+is zero. Thus weak log-concavity holds at every index. On the positive
+prefix, strict log-concavity says the successive ratios $s_j/s_{j-1}$
+strictly decrease. They cross 1 at most once, yielding unimodality, with
+at most two adjacent equal maxima. Appending the zero tail preserves
+unimodality. This completes the proof.
+
+\section{Consequences and scope}
+Corollary~\ref{cor:fields} includes products with two or three equal
+field sizes, such as $\mathbb F_2^3$ and
+$\mathbb F_2\times\mathbb F_2\times\mathbb F_q$ for every prime power $q$.
+These are products of fields, not residue rings with repeated prime
+factors.
+
+\begin{corollary}\label{cor:top}
+For primes $p<q<r$, let $a=p-1$, $b=q-1$, $c=r-1$, and let $N$ and $v$
+be as above. Then
+\[
+ s_N=\begin{cases}2&c=ab,\\1&c\ne ab,\end{cases}
+ \qquad s_{N-1}=Ns_N.
+\]
+There are exactly $s_N$ maximum independent sets. The degree is $U_3$
+when $c>ab$, $A$ when $c<ab$, and their common value when $c=ab$.
+Every complex zero $z$ satisfies $1/v\le |z|\le N$.
+\end{corollary}
+\begin{proof}
+We have $A-U_2=ac-b>0$, $U_2-U_1=(c+1)(b-a)>0$, and
+$U_3-U_2=(a+1)(c-b)\ge2$. Also $T_i<U_i$ and
+$A-T_i\ge ab\ge2$. All of $A,U_2,U_3$ are even, including when $p=2$.
+Thus each positive exponent below $N$ is at most $N-2$:
+for $U_1$ this follows from $U_3-U_1=(b+1)(c-a)\ge2$.
+Every negative exponent is at most $N-2$ as well.
+In \eqref{eq:poly} only the terms with exponent $N$ contribute to
+$s_N$ and $s_{N-1}$, giving the displayed formulas. Their count is
+two exactly when $U_3-A=c-ab=0$, and otherwise one.
+The assertion about maximum independent sets follows from the meaning
+of $s_N$. The root bounds follow from the coefficient-ratio argument below.
+\end{proof}
+
+The degree formula in Rather's Proposition~4.3 \cite[pp.~23--24]{Rather}
+is correct. In its proof, the sentence asserting $U_3>A$ for $r\ge11$
+should instead use the condition $c>ab$: $(p,q,r)=(3,7,11)$ has
+$r\ge11$ but $A=92>U_3=90$.
+For the equality example $(3,7,13)$, $A=U_3=108$ and $s_{108}=2$.
+
+The strict log-concavity in Theorem~\ref{thm:main} makes the consecutive
+ratios $s_j/s_{j+1}$ strictly increasing. This identifies the extreme
+ratios needed for the prime-triple annulus stated by Rather in
+Theorem~4.4 \cite[p.~24]{Rather}.
+For the general support graph the coefficient-ratio annulus is
+\[
+ \frac{1}{v}\le |z|\le \frac{s_{N-1}}{s_N}
+ \quad\text{for every zero }z\text{ of }I(H(a,b,c),x).
+\]
+Here is the standard elementary argument for the annular inclusion.
+For a polynomial $P(x)=\sum_{j=0}^N d_jx^j$ with all $d_j>0$, let
+$R=\max_{j<N}d_j/d_{j+1}$. The coefficients $b_j=d_jR^j$ are
+nondecreasing. If $Q(w)=P(Rw)$ had a zero with $|w|>1$, then
+\[
+ b_N|w|^{N+1}
+ \le b_0+\sum_{j=1}^N(b_j-b_{j-1})|w|^j
+ \le b_N|w|^N,
+\]
+by expanding $(1-w)Q(w)$, a contradiction. Applying the same argument
+to $x^NP(1/x)$ gives the lower bound
+$\min d_j/d_{j+1}$. For the sequence here the minimum and maximum occur
+at $j=0$ and $j=N-1$, respectively. This concerns that coefficient-ratio
+bound, not an assertion that a zero attains either circle.
+
+\begin{corollary}\label{cor:shift}
+For all positive integers $a\le b\le c$, the zero $x=-1$ of
+$I(H(a,b,c),x)$ has multiplicity exactly $a(b+c)$, and the smallest
+exponent of $x$ is zero. For prime triples the multiplicity is
+$(p-1)(q+r-2)$.
+\end{corollary}
+\begin{proof}
+Put $y=1+x$. Since $T_2-T_1=c(b-a)\ge0$ and
+$T_3-T_2=a(c-b)\ge0$, the smallest exponent in \eqref{eq:poly}
+is $T_1=a(b+c)$. Every $U_i>T_i$ and $A>T_1$, so only negative
+terms can occur at that smallest exponent. Its coefficient is minus
+the number of indices $i$ with $T_i=T_1$, and is therefore nonzero.
+Hence the multiplicity is exactly $T_1$.
+Finally $I(H(a,b,c),0)=s_0=1$.
+\end{proof}
+The prime-triple multiplicity is already Rather's Theorem~4.2, pp.~20--22.
+Corollary~\ref{cor:shift} distinguishes the powers of $1+x$ in the
+source's formula from ordinary powers of $x$ in the minimum-exponent
+sentence of Proposition~4.3.
+
+\begin{corollary}\label{cor:domination}
+For every positive integer triple $a\le b\le c$, the maximal independent
+sets of $H(a,b,c)$ are exactly the all-pair-support set and the three
+full singleton stars. Thus their size-generating polynomial is
+\[
+ D(H(a,b,c),x)=x^A+x^{U_1}+x^{U_2}+x^{U_3}.
+\]
+For primes $p<q<r$, this polynomial is not unimodal. Its coefficient
+sequence, with internal zeros retained, is weakly log-concave exactly
+when $|c-ab|\ne2$.
+\end{corollary}
+\begin{proof}
+Maximality fills every permissible class in each of the four independent-set
+families. All four resulting sets are distinct and maximal because each
+class is nonempty. For prime triples $U_1<U_2<A$ and $U_2<U_3$.
+Moreover $U_2-U_1=(c+1)(b-a)\ge5$, and the next supported exponent
+after $U_1$ is $U_2$. There is therefore an internal gap, which precludes
+unimodality. A sequence supported at isolated indices is weakly log-concave
+exactly when no two supported indices differ by two.
+If $p\ge3$, the gaps from $U_2$ to $A$ and $U_3$ are at least eight
+and six, respectively, and only $|A-U_3|=|ab-c|$ can equal two.
+If $p=2$, then $A-U_2=U_3-A=c-b=c-ab\ge2$, whereas
+$U_2-U_1\ge5$. This gives the same criterion.
+\end{proof}
+The prime-triple assertions in Corollary~\ref{cor:domination} are already
+Rather's Proposition~2.5 \cite[pp.~8--9]{RatherDom} (2024), for the
+\emph{independent domination} polynomial: an independent dominating set
+is precisely a maximal independent set. They do not concern the
+independence polynomial, which counts every independent set.
+
+\begin{center}
+\begin{tabular}{p{.44\linewidth}p{.46\linewidth}}
+\toprule
+Source item in Rather \cite{Rather}&Coverage\\\midrule
+Problem 1, p.~24&Answered: yes, with strict interior log-concavity
+(Corollary~\ref{cor:ring}).\\
+Conjecture 1, p.~18&Not covered in full; proved for $n=pqr$.\\
+Following question, p.~18&Not covered in full; answered yes for every
+three-field product (Corollary~\ref{cor:fields}).\\
+Theorem 4.1, pp.~18--20; Proposition 4.3, degree clause, pp.~23--24&
+Counting identity reproved; prior proof Rather, 2026.
+Three-field degree: prior proof Alikhani--Mirvakili, 2013;
+prime-triple formula also Rather, 2026.\\
+Proposition 4.3 proof, p.~24, $r\ge11$ branch sentence&
+The proposition's degree formula holds. Replace the proof's condition
+$r\ge11$ by $c>ab$ for $U_3>A$; $(3,7,11)$ is a counterexample to the
+proof sentence (Corollary~\ref{cor:top}).\\
+Proposition 4.3, p.~23, minimum-exponent sentence&
+Shifted exponent reproved; prior proof Rather, 2026.
+Ordinary constant term clarified (Corollary~\ref{cor:shift}).\\
+Theorem 4.2, pp.~20--22&Multiplicity extended; prime-triple prior proof Rather, 2026.
+Its shifted root bounds are not reproved here.\\
+Theorem 4.4, p.~24&Annulus stated by Rather. The ratio monotonicity in
+Theorem~\ref{thm:main} gives its endpoints; Corollary~\ref{cor:top}
+also covers $c=ab$.\\
+Sections 2--3: prime, $p^2,p^3,pq,p^2q$ families&Prior results cited
+from Rather, 2026; no new assertion about these families.\\
+Arbitrary positive parameters and repeated field sizes&Not posed; proved
+(Theorem~\ref{thm:main}, Corollary~\ref{cor:fields}).\\
+Cross-referenced independent-domination polynomial&Reproved; prior proof
+Rather, 2024, Proposition~2.5 (Corollary~\ref{cor:domination}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Verification coverage}
+The complete mathematical proofs are given above. The pinned file
+\href{https://raw.githubusercontent.com/the-omega-institute/trureturing/c32da3e50d3e2ab4bcb1c5e77875f4f22aad7d1a/D5/S3/Combinatorics/Graph/ZeroDivisor/RatherProblemOne.lean}{\texttt{RatherProblemOne.lean}}
+contains the following declarations in the namespace
+\begin{quote}\small
+\nolinkurl{D5.S3.Combinatorics.Graph.ZeroDivisor}:
+\end{quote}
+\begin{itemize}\small\raggedright
+\item \nolinkurl{RatherProblemOne.rather_problem_one}: weak log-concavity,
+unimodality, positive coefficients through $N$, zero coefficients beyond
+$N$, and the attained independence number for all prime triples.
+\item \nolinkurl{NativeCoefficients.coefficients_three_domains}:
+strict interior log-concavity, a positive prefix and zero tail for products
+of three finite integral domains whose ordered cardinalities $q_1\le q_2\le q_3$
+satisfy $q_2\ge3$ and $q_3\ge5$.
+\item \nolinkurl{Support.independencePolynomial_three_coordinates}:
+the counting identity for products of three finite integral domains.
+\item \nolinkurl{NormalizedCurvature.normalized_second_difference}:
+identity~\eqref{eq:D}, which also gives nonnegativity.
+\item \nolinkurl{NormalizedCurvature.normalized_second_difference_bound}:
+the upper bound in Lemma~\ref{lem:curvature}.
+\end{itemize}
+Theorem~\ref{thm:main} for all positive integer parameters,
+Corollary~\ref{cor:fields} without the cardinality restrictions,
+and Corollaries~\ref{cor:top}--\ref{cor:domination} have written proofs here.
+The three small coefficient lists and eight low-index rows complete the
+exceptional cases by exact integer arithmetic. The supporting \texttt{verify.py}
+checks the rational nine-point table, the density identity as a polynomial
+identity, finite coefficient examples, and direct residue-graph counts.
+Its finite ranges are listed in \texttt{verification.json}.
+
+\begin{thebibliography}{9}
+\bibitem{AlikhaniMirvakili}
+S. Alikhani and S. Mirvakili, \emph{Independent sets of some graphs
+associated to commutative rings}, arXiv:1301.1452v1, January 8, 2013,
+Theorem~5, p.~7.
+\url{https://arxiv.org/abs/1301.1452v1}.
+\bibitem{ChudnovskySeymour}
+M. Chudnovsky and P. Seymour, \emph{The roots of the independence polynomial
+of a clawfree graph}, \emph{Journal of Combinatorial Theory, Series B}
+\textbf{97} (2007), no.~3, 350--357.
+\href{https://doi.org/10.1016/j.jctb.2006.06.001}{doi:10.1016/j.jctb.2006.06.001}.
+\bibitem{Rather}
+B.~A. Rather, \emph{Combinatorial and analytic aspects of independence
+polynomials of zero divisor graphs}, arXiv:2606.04789v1, June 3, 2026.
+\url{https://arxiv.org/abs/2606.04789v1}.
+\bibitem{RatherDom}
+B.~A. Rather, \emph{A note on the Independent domination polynomial of
+zero divisor graph of rings}, arXiv:2401.02559v1, January 4, 2024,
+Proposition~2.5, pp.~8--9.
+\url{https://arxiv.org/abs/2401.02559v1}.
+\bibitem{Hoang}
+D.~T. Hoang, V.~E. Levit, E. Mandrescu and M.~H. Pham,
+\emph{Log-concavity of the independence polynomials of
+$W_p$ graphs}, arXiv:2409.00827v2, September 3, 2025;
+\emph{Discrete Mathematics} \textbf{349} (2026), no.~8, article 115109.
+\href{https://doi.org/10.1016/j.disc.2026.115109}{doi:10.1016/j.disc.2026.115109}.
+\url{https://arxiv.org/abs/2409.00827v2}.
+\end{thebibliography}
+\medskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0), \url{https://creativecommons.org/licenses/by/4.0/}.
+\end{document}
