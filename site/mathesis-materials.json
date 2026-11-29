@@ -1,11 +1,11 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "rather-2026-zero-divisor-problem-one",
-  "version": 3,
-  "repository_url": "https://github.com/mathesis-papers/rather-2026-zero-divisor-problem-one",
-  "site_url": "https://papers.trureturing.org/rather-2026-zero-divisor-problem-one/",
   "doi": "10.5281/zenodo.24647405",
   "reading": {},
+  "repository_url": "https://github.com/mathesis-papers/rather-2026-zero-divisor-problem-one",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/rather-2026-zero-divisor-problem-one/",
   "slides": [],
-  "visualizations": []
+  "version": 3,
+  "visualizations": [],
+  "work": "rather-2026-zero-divisor-problem-one"
 }
